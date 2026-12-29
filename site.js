@@ -66,9 +66,9 @@
     // between two doorways, so the cabs join it cleanly.
     const unit = height / 240;
     const nose = 130 * unit;
-    const middle = (600 * Math.ceil(Math.max(width * 3, height * 2.6) / (600 * unit)) - 108) * unit;
+    const middle = (600 * Math.ceil(Math.max(width * (full ? 4 : 3), height * (full ? 4 : 2.6)) / (600 * unit)) - 108) * unit;
     const length = middle + nose * 2;
-    const time = full ? 2100 : 1400;
+    const time = full ? 2600 : 1400;
     const [front, cars, back] = train.children;
     front.style.width = back.style.width = `${nose}px`;
     Object.assign(cars.style, {width: `${middle}px`, backgroundPosition: `${-54 * unit}px 0`});
