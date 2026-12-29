@@ -1,4 +1,4 @@
-// Language choice, trains and motion. Without this script the site still
+// Language choice and the passing train. Without this script the site still
 // works: the signs at the top are plain links to the other page.
 {
   const root = document.documentElement;
@@ -29,27 +29,63 @@
   const fonts = lang => lang === 'ja' && document.fonts
     ? Promise.all(['500 1em ZenB', '900 1em ZenB'].map(f => document.fonts.load(f, 'の'))) : null;
 
-  // A train of the subway you are going to pulls in and covers `box`, `change`
-  // runs behind it, and the train leaves. Only transform is animated.
-  const ride = async (box, lang, change) => {
+  // The rumble: builds as the train comes, peaks as it passes, then settles.
+  const shake = (els, force, duration) => {
+    const steps = Math.round(duration / 55);
+    const frames = Array.from({length: steps + 1}, (_, i) => {
+      const t = i / steps;
+      const power = force * (t < 0.2 ? t / 0.2 : t < 0.6 ? 1 : ((1 - t) / 0.4) ** 1.5);
+      const x = power * 0.6 * Math.sin(i * 2.3);
+      const y = power * (i % 2 ? 1 : -1) * (0.7 + 0.3 * Math.sin(i * 1.7));
+      return {transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`};
+    });
+    return els.map(el => el.animate(frames, {duration}));
+  };
+
+  // A train of the other subway passes over `box` without stopping. `change`
+  // runs while the train hides everything. Only transform is animated.
+  const pass = async (box, lang, change) => {
+    const full = box === document.body;
     if (still.matches || !box.animate) return change();
-    const train = document.createElement('div');
-    train.className = 'ride';
-    train.lang = lang;
-    train.setAttribute('aria-hidden', 'true');
-    box.append(train);
-    const art = new Image();
-    art.src = getComputedStyle(train).backgroundImage.slice(5, -2);
-    await Promise.race([art.decode().catch(() => {}), wait(1500)]);
-    const go = (from, to, easing) => train.animate(
-      [{transform: `translateX(${from}%)`}, {transform: `translateX(${to}%)`}],
-      {duration: box === document.body ? 750 : 520, easing, fill: 'forwards'}).finished;
+    const layer = document.createElement('div');
+    layer.className = full ? 'ride all' : 'ride';
+    layer.lang = lang;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<div class="run"><div class="cab"></div><div class="tr"></div><div class="cab"></div></div>';
+    box.append(layer);
+    const train = layer.firstChild;
+    const art = [...train.children].slice(0, 2)
+      .flatMap(el => getComputedStyle(el).backgroundImage.match(/https?:[^")]+/g) || []);
+    await Promise.race([wait(1500), Promise.all(art.map(src => {
+      const img = new Image();
+      img.src = src;
+      return img.decode().catch(() => {});
+    }))]);
+    const {width, height} = layer.getBoundingClientRect();
+    // Cars are 600 by 240 units and a cab is 130. The middle starts and ends
+    // between two doorways, so the cabs join it cleanly.
+    const unit = height / 240;
+    const nose = 130 * unit;
+    const middle = (600 * Math.ceil(Math.max(width * 3, height * 2.6) / (600 * unit)) - 108) * unit;
+    const length = middle + nose * 2;
+    const time = full ? 2100 : 1400;
+    const [front, cars, back] = train.children;
+    front.style.width = back.style.width = `${nose}px`;
+    Object.assign(cars.style, {width: `${middle}px`, backgroundPosition: `${-54 * unit}px 0`});
+    const shaking = shake(full ? [...document.body.children].filter(el => el !== layer) : [box.parentNode], full ? Math.min(13, 7 + width / 200) : 4, time + (full ? 800 : 400));
+    const run = train.animate(
+      [{transform: `translateX(${width}px)`}, {transform: `translateX(${-length}px)`}],
+      {duration: time, easing: 'linear', fill: 'both'});
     try {
-      await go(101, 0, 'cubic-bezier(.15,.6,.3,1)');
-      await change();
-      await wait(120);
-      await go(0, -101, 'cubic-bezier(.6,0,.85,.4)');
-    } finally { train.remove(); }
+      // Fully covered once the front of the train has crossed the box.
+      // Read the train's own clock, because slow devices can start it late.
+      const covered = time * (width + nose) / (width + length);
+      while ((run.currentTime || 0) < covered) await new Promise(requestAnimationFrame);
+      change();
+      await run.finished;
+      layer.remove();
+      await Promise.all(shaking.map(s => s.finished));
+    } finally { layer.remove(); }
   };
 
   const label = card => {
@@ -69,23 +105,19 @@
     label(card);
   };
 
+  // Everything is ready before the train sets off, so it never has to wait.
   let busy = false;
   const run = async (box, lang, change) => {
     if (busy) return;
     busy = true;
-    const page = load(lang);
-    page.catch(() => {});
     try {
-      await ride(box, lang, async () => {
-        const ready = await page;
-        await Promise.race([fonts(lang), wait(1200)]);
-        change(ready);
-        await Promise.race([Promise.all(all('img', box === document.body ? document.querySelector('main') : box)
-          .filter(img => img.complete).map(img => img.decode().catch(() => {}))), wait(300)]);
-      });
+      const page = await load(lang);
+      await Promise.race([fonts(lang), wait(1500)]);
+      await pass(box, lang, () => change(page));
     } catch { location.href = urls[lang]; }
     finally { busy = false; }
   };
+  (window.requestIdleCallback || setTimeout)(() => load(other(start)).catch(() => {}));
 
   const cards = all('.c');
   for (const card of cards) {
@@ -125,13 +157,4 @@
     travel(link.lang);
   });
   if (!root.classList.contains('choose')) remember(start);
-
-  // The line draws itself as you reach each stop.
-  if ('IntersectionObserver' in window) {
-    root.classList.add('js');
-    const watch = new IntersectionObserver(found => found.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); watch.unobserve(entry.target); }
-    }), {rootMargin: '0px 0px -15% 0px'});
-    all('.stop').forEach(el => watch.observe(el));
-  }
 }
