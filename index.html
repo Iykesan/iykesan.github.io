@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iyke Taketo Yamamori</title>
+<meta name="claude:search" content="Personal portfolio website of Iyke Taketo Yamamori, a computer science student working in AI quality assurance. It introduces who they are, their work, GitHub projects led by Wardrobe, and their goal. Indigo and pink, with an illustrated four-patch quilt.">
+<meta name="description" content="Iyke Taketo Yamamori studies computer science at Temple University, works in AI quality assurance at Shisa AI, and builds software.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%2322308f' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23f2557a' d='M1 0h1v1H1zM0 1h1v1H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="dela.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(dela.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#14173d;--soft:#4a4e78;--link:#22308f;--line:#c9cfee;--indigo:#22308f;--pink:#f2557a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1233;--ink:#f1f2ff;--soft:#b4baea;--link:#ff9db3;--line:#363c7c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1233;--ink:#f1f2ff;--soft:#b4baea;--link:#ff9db3;--line:#363c7c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:Dela,system-ui,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,68px)}
+h2{font-size:clamp(28px,3.6vw,46px)}
+h3{font-size:21px}
+p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+img,svg{display:block;width:100%;height:auto}
+
+header{background:var(--indigo);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) min(50vw,760px)}
+.intro{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:24px clamp(20px,4vw,64px) clamp(28px,4vw,56px)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:-2px}
+nav a{color:#fff;padding:10px 2px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.intro p{font-size:clamp(17px,1.4vw,20px);margin-top:24px;max-width:44ch}
+.go{display:inline-block;margin-top:28px;background:var(--pink);color:#14173d;font-weight:650;padding:12px 22px;text-decoration:none}
+.go:hover{background:#ff86a1}
+header a:focus-visible{outline-color:#fff}
+
+section{padding:clamp(56px,8vw,112px) clamp(20px,4vw,64px)}
+.wrap{max-width:1240px;margin:auto}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(32px,6vw,96px)}
+.split p+p{margin-top:18px}
+.soft{color:var(--soft)}
+
+#projects{padding-top:0}
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4vw,64px);align-items:center;margin-top:40px}
+.shot{background:var(--pink);padding:clamp(16px,3vw,44px)}
+.lead h3{font-size:clamp(26px,2.6vw,36px)}
+.lead p{margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+.links a{padding:8px 0;font-weight:600}
+.more{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
+.more li{border-top:3px dashed var(--line);padding-top:20px}
+.more p{margin-top:8px}
+
+.goal{background:var(--pink);color:#14173d}
+.goal p{font-size:19px;margin-top:24px}
+footer{background:var(--indigo);color:#fff;padding:clamp(40px,5vw,72px) clamp(20px,4vw,64px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer a{color:#fff;font-weight:600;padding:8px 0}
+@media(max-width:900px){
+header,.split,.lead,.more{grid-template-columns:minmax(0,1fr)}
+.intro{gap:32px;padding-top:12px}
+.more{margin-top:48px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<div class="intro">
+<nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#goal">Goal</a><a href="https://github.com/Iykesan">GitHub</a></nav>
+<div>
+<h1>Iyke Taketo Yamamori</h1>
+<p>I study Computer and Information Science at Temple University, test AI at Shisa AI, and build software to find out how things work under the hood.</p>
+<a class="go" href="#projects">See my projects</a>
+</div>
+</div>
+<svg viewBox="0 0 400 400" role="img" aria-label="A four-patch quilt: Japanese wave pattern, Nigerian adire rings, a Canadian maple leaf block and an American Ohio star block">
+<defs>
+<g id="w"><circle r="25" fill="#22308f"/><g fill="none" stroke="#fff" stroke-width="2.4"><circle r="23.5"/><circle r="16.5"/><circle r="9.5"/></g><circle r="3.5" fill="#fff"/></g>
+<pattern id="sea" width="50" height="25" patternUnits="userSpaceOnUse"><use href="#w"/><use href="#w" x="50"/><use href="#w" x="25" y="12.5"/><use href="#w" y="25"/><use href="#w" x="50" y="25"/><use href="#w" x="25" y="37.5"/><use href="#w" y="50"/><use href="#w" x="50" y="50"/></pattern>
+<g id="r" fill="none" stroke="#b9c4ff"><circle r="5" fill="#fff" stroke="none"/><circle r="13" stroke-width="4" stroke-dasharray="3 2"/><circle r="24" stroke-width="5" stroke-dasharray="5 2.5"/><circle r="36" stroke-width="4" stroke-dasharray="3 3.5"/></g>
+<clipPath id="q"><path d="M0 0h200v200H0z"/></clipPath>
+</defs>
+<path fill="url(#sea)" d="M0 0h200v200H0z"/>
+<g transform="translate(200)" clip-path="url(#q)"><path fill="#11174f" d="M0 0h200v200H0z"/><use href="#r" transform="translate(100 100) scale(1.5)"/><use href="#r"/><use href="#r" x="200"/><use href="#r" y="200"/><use href="#r" x="200" y="200"/><g fill="#fff"><circle cx="100" cy="17" r="4"/><circle cx="82" cy="10" r="3"/><circle cx="118" cy="10" r="3"/><circle cx="17" cy="100" r="4"/><circle cx="10" cy="82" r="3"/><circle cx="10" cy="118" r="3"/><circle cx="183" cy="100" r="4"/><circle cx="190" cy="82" r="3"/><circle cx="190" cy="118" r="3"/></g></g>
+<g transform="translate(0 200)"><path fill="#ffd9e1" d="M0 0h200v200H0z"/><g transform="translate(25 14) scale(50)" fill="#f2557a"><path d="M0 1h2v2H1V2H0zM0 1l1-1v1l1-1v1l1 0-1 1 1 0-1 1V1z"/><path d="M0 2.85L.85 2H1v.15L.15 3H0z" fill="#14173d"/></g></g>
+<g transform="translate(200 200)"><path fill="#8fa2f5" d="M0 0h200v200H0z"/><g transform="translate(25 14) scale(50)" fill="#fff"><path d="M1 1h1v1H1z" fill="#22308f"/><path d="M1 0l.5.5L1 1zM2 0l-.5.5L2 1zM1 2l.5.5L1 3zM2 2l-.5.5L2 3zM0 1l.5.5L1 1zM0 2l.5-.5L1 2zM2 1l.5.5L3 1zM2 2l.5-.5L3 2z"/></g></g>
+<path d="M200 0V400M0 200H400" stroke="#fff" stroke-width="7"/><path d="M200 0V400M0 200H400" stroke="#f2557a" stroke-width="2.5" stroke-dasharray="10 7"/>
+<g font-family="system-ui,sans-serif" font-size="14.5" font-weight="600" fill="#14173d"><g fill="#fff"><path d="M0 172h60v24H0zM204 172h66v24h-66zM0 376h70v24H0zM204 376h108v24H204z"/></g><text x="9" y="189">Japan</text><text x="212" y="189">Nigeria</text><text x="9" y="393">Canada</text><text x="212" y="393">United States</text></g>
+</svg>
+</header>
+
+<main>
+<section id="work"><div class="wrap split">
+<h2>I work in AI quality assurance</h2>
+<div>
+<p>At Shisa AI I’m getting hands-on experience with Japanese language models, speech recognition and AI evaluation.</p>
+<p>My background spans Japan, Nigeria, Canada and the United States. I like software that solves a real problem for someone, and I like knowing what is happening underneath it.</p>
+<p class="soft">Outside of work and class, I’m exploring backend engineering, AI infrastructure and automation.</p>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="lead">
+<div class="shot"><img src="wardrobe.webp" width="1120" height="640" loading="lazy" decoding="async" alt="Wardrobe showing six sample clothes with categories and search"></div>
+<div>
+<h3>Wardrobe</h3>
+<p>A digital wardrobe for cataloging your clothes, saving outfits and planning what to wear. Everything stays in your own browser, so there is no account to create.</p>
+<p>It can export and restore backups, and it refuses to overwrite newer data from an old tab. A 3D outfit preview is in progress.</p>
+<p class="soft">Next.js, TypeScript, Zustand, Three.js, Playwright</p>
+<div class="links"><a href="https://github.com/Iykesan/wardrobe">Wardrobe on GitHub</a><a href="https://wardrope-five.vercel.app/setup">Open the live app</a></div>
+</div>
+</div>
+<ul class="more">
+<li><h3>Iykemazon</h3><p>A small shop with product pages and a cart that keeps its own count.</p><p class="soft">React, React Router</p><div class="links"><a href="https://github.com/Iykesan/shopping-cart">Iykemazon code</a></div></li>
+<li><h3>Memory Card</h3><p>Click every character once. Click one twice and your score resets.</p><p class="soft">React, PokéAPI, Rick and Morty API</p><div class="links"><a href="https://github.com/Iykesan/memory-card">Memory Card code</a><a href="https://memory-card-nine-phi.vercel.app/">Play it</a></div></li>
+<li><h3>Battleship</h3><p>Hunt for the computer’s ship on a 10 by 10 grid while it hunts for yours.</p><p class="soft">Plain JavaScript</p><div class="links"><a href="https://github.com/Iykesan/BattleShip">Battleship code</a></div></li>
+</ul>
+</div></section>
+
+<section class="goal" id="goal"><div class="wrap split">
+<h2>I want to build AI systems people can rely on</h2>
+<div><p style="margin-top:0">I’m working toward becoming a software engineer with strong computer science fundamentals, and real expertise in making AI-powered systems reliable and scalable.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><h2>Follow what I build next</h2><a href="https://github.com/Iykesan">github.com/Iykesan</a></div></footer>
+</body>
+</html>
